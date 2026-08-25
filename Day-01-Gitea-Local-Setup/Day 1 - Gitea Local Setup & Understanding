@@ -1,0 +1,396 @@
+# 🚀 Day 1 - Gitea Local Setup & Understanding
+
+> **Internship:** PearlThoughts DevOps Internship  
+> **Date:** 25 August 2026  
+> **Task:** Gitea Local Setup & Understanding
+
+---
+
+# 📋 Objective
+
+The objective of this task was to understand the Gitea project, install all required dependencies, build the project locally without Docker, verify that it runs successfully, and create a Pull Request from my own GitHub repository.
+
+---
+
+# 📖 About Gitea
+
+Gitea is a lightweight, open-source Git service written in Go. It provides features similar to GitHub and GitLab, including:
+
+- Repository hosting
+- Git management
+- Pull Requests
+- Issues
+- Wiki
+- Releases
+- User management
+- CI/CD integrations
+
+Official Repository:
+
+https://github.com/go-gitea/gitea
+
+---
+
+# 🖥️ Development Environment
+
+| Software | Version |
+|-----------|----------|
+| Operating System | macOS (Apple Silicon M4) |
+| Git | 2.52.0 |
+| Go | 1.26 |
+| Node.js | v22 |
+| pnpm | 11.x |
+| GNU Make | Installed |
+| Apple Clang | Installed |
+
+---
+
+# 📂 Repository Structure
+
+After exploring the repository, I understood the purpose of the main folders.
+
+```
+gitea/
+│
+├── cmd/               -> Application entry point
+├── models/            -> Database models
+├── modules/           -> Utility packages
+├── routers/           -> HTTP routes
+├── services/          -> Business logic
+├── templates/         -> HTML templates
+├── public/            -> Static assets
+├── web_src/           -> Frontend source code
+├── docs/              -> Documentation
+├── tests/             -> Test cases
+├── custom/            -> User customizations
+├── options/           -> Configuration
+└── main.go            -> Main application file
+```
+
+---
+
+# ⚙️ Prerequisites
+
+Before building the project, I verified that the following tools were installed.
+
+```bash
+git --version
+go version
+node -v
+make --version
+gcc --version
+```
+
+---
+
+# 📥 Step 1 - Clone Repository
+
+Clone the official repository.
+
+```bash
+git clone https://github.com/go-gitea/gitea.git
+```
+
+Navigate into the project.
+
+```bash
+cd gitea
+```
+
+---
+
+# 📦 Step 2 - Install Dependencies
+
+Initially, the build process failed because **pnpm** was not installed.
+
+Install pnpm globally.
+
+```bash
+npm install -g pnpm
+```
+
+Verify installation.
+
+```bash
+pnpm -v
+```
+
+Install frontend dependencies.
+
+```bash
+pnpm install
+```
+
+---
+
+# 🔨 Step 3 - Build Gitea
+
+Build the project.
+
+```bash
+make build
+```
+
+After a successful build, a **gitea** executable is generated.
+
+Verify.
+
+```bash
+ls -lh gitea
+```
+
+---
+
+# ▶️ Step 4 - Run Gitea
+
+Run the application.
+
+```bash
+./gitea web
+```
+
+Expected output:
+
+```
+Listen: http://0.0.0.0:3000
+```
+
+---
+
+# 🌐 Step 5 - Verify
+
+Open the browser.
+
+```
+http://localhost:3000
+```
+
+The Initial Configuration page confirms that Gitea is running successfully.
+
+---
+
+# 🐞 Issues Faced
+
+## Issue 1
+
+### Error
+
+```
+make[1]: pnpm: No such file or directory
+```
+
+### Cause
+
+pnpm was not installed.
+
+### Resolution
+
+Installed pnpm.
+
+```bash
+npm install -g pnpm
+```
+
+Installed project dependencies.
+
+```bash
+pnpm install
+```
+
+Built the project again.
+
+```bash
+make build
+```
+
+---
+
+## Issue 2
+
+### Error
+
+Created Pull Request against the original Gitea repository.
+
+### Cause
+
+I misunderstood the internship requirement.
+
+### Resolution
+
+Created a Pull Request from my own GitHub fork repository instead of the upstream repository.
+
+---
+
+## Issue 3
+
+### Error
+
+Git push rejected.
+
+```
+Updates were rejected because the remote contains work that you do not have locally.
+```
+
+### Cause
+
+The remote branch had commits that were not present locally.
+
+### Resolution
+
+Pulled the remote branch.
+
+```bash
+git pull origin internship-task-1 --rebase
+```
+
+Then pushed again.
+
+```bash
+git push origin internship-task-1
+```
+
+---
+
+## Issue 4
+
+### Error
+
+The Pull Request displayed incorrect changes because my documentation commit was on the main branch.
+
+### Resolution
+
+Created a new branch from the correct commit using **git cherry-pick** and created a new Pull Request.
+
+---
+
+# 📚 Commands Used
+
+Clone repository
+
+```bash
+git clone https://github.com/go-gitea/gitea.git
+```
+
+Install pnpm
+
+```bash
+npm install -g pnpm
+```
+
+Install packages
+
+```bash
+pnpm install
+```
+
+Build project
+
+```bash
+make build
+```
+
+Run project
+
+```bash
+./gitea web
+```
+
+Create branch
+
+```bash
+git checkout -b internship-task-1
+```
+
+Commit changes
+
+```bash
+git add .
+git commit -m "Task 1: Gitea Local Setup"
+```
+
+Push branch
+
+```bash
+git push origin internship-task-1
+```
+
+Create Pull Request
+
+GitHub → Compare & Pull Request
+
+---
+
+# 📸 Screenshots
+
+Recommended screenshots.
+
+```
+screenshots/
+
+├── clone-repository.png
+├── dependencies-installed.png
+├── build-success.png
+├── localhost-running.png
+├── initial-configuration.png
+├── terminal-running.png
+├── github-pr.png
+└── repository-structure.png
+```
+
+---
+
+# 📖 What I Learned
+
+During this task, I learned:
+
+- Understanding an open-source project structure.
+- Installing project dependencies.
+- Using pnpm.
+- Building a Go project using Make.
+- Running Gitea locally without Docker.
+- Understanding Git branching.
+- Creating Pull Requests.
+- Difference between upstream repositories and fork repositories.
+- Basic troubleshooting during project setup.
+
+---
+
+# ✅ Outcome
+
+Successfully completed the following:
+
+- Forked the Gitea repository.
+- Cloned the repository locally.
+- Explored the project documentation.
+- Understood the project structure.
+- Installed all required dependencies.
+- Built the application successfully.
+- Ran Gitea locally without Docker.
+- Verified the application on localhost.
+- Created a Pull Request from my own repository.
+
+---
+
+# 🎯 Skills Practiced
+
+- Git
+- GitHub
+- Forking
+- Pull Requests
+- Go
+- Node.js
+- pnpm
+- GNU Make
+- Open Source Contribution
+- Debugging
+- macOS Development Environment
+
+---
+
+# 🚀 Next Steps
+
+- Explore Gitea architecture in detail.
+- Understand backend request flow.
+- Learn database interactions.
+- Contribute code improvements during the internship.
+- Continue documenting every internship task.
